@@ -1,0 +1,26 @@
+# Render blueprint for the Traffic Twin backend (Express + Socket.IO + simulation).
+# Render supports always-on Node servers and WebSockets, which Vercel does not —
+# so the backend lives here and the React frontend lives on Vercel.
+#
+# To use: on https://render.com -> New -> Blueprint -> connect this repo.
+# Then fill in the two secret env vars (MONGODB_URI and CLIENT_ORIGIN) in the dashboard.
+services:
+  - type: web
+    name: traffic-twin-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: USE_MEMORY_DB
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true          # Render makes a strong random secret for you
+      - key: MONGODB_URI
+        sync: false                  # paste your MongoDB Atlas connection string
+      - key: CLIENT_ORIGIN
+        sync: false                  # paste your Vercel site URL (e.g. https://traffic-twin.vercel.app)

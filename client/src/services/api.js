@@ -1,6 +1,11 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: '/api', timeout: 40000 });
+// In development this is empty, so requests go to "/api" and Vite proxies them to
+// the local backend. In production (Vercel) set VITE_API_URL to the deployed
+// backend URL (e.g. https://traffic-twin-api.onrender.com) so requests go there.
+export const API_BASE = import.meta.env.VITE_API_URL || '';
+
+const api = axios.create({ baseURL: `${API_BASE}/api`, timeout: 40000 });
 
 // attach JWT from localStorage
 api.interceptors.request.use((config) => {
@@ -50,7 +55,7 @@ export const SimAPI = {
   analytics: () => api.get('/sim/analytics').then((r) => r.data),
   alerts: () => api.get('/sim/alerts').then((r) => r.data),
   report: (kind) => api.get(`/sim/reports/${kind}`).then((r) => r.data),
-  analyticsCsvUrl: () => '/api/sim/analytics/export.csv',
+  analyticsCsvUrl: () => `${API_BASE}/api/sim/analytics/export.csv`,
 };
 
 export default api;
