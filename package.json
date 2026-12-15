@@ -1,15 +1,22 @@
 {
   "name": "traffic-twin",
   "version": "1.0.0",
-  "description": "Traffic Twin - a MERN mini project: a 3D city traffic simulation",
   "private": true,
+  "description": "Traffic Twin — Predictive Digital Twin for Urban Traffic Management (MERN + Three.js)",
+  "type": "module",
   "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
     "dev": "concurrently -n server,client -c magenta,cyan \"npm:dev:server\" \"npm:dev:client\"",
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
-    "install:all": "npm install && npm --prefix server install && npm --prefix client install"
+    "start": "npm --prefix server start",
+    "build": "npm --prefix client run build",
+    "test": "node --test tests/simulation"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

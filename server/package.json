@@ -1,22 +1,19 @@
 {
   "name": "traffic-twin-server",
   "version": "1.0.0",
-  "description": "Traffic Twin backend - Express REST API with MongoDB and JWT login",
+  "private": true,
+  "description": "Traffic Twin backend — simulation engine, REST API and Socket.IO gateway",
   "type": "module",
-  "main": "server.js",
+  "main": "src/server.js",
   "scripts": {
-    "dev": "node --watch server.js",
-    "start": "node server.js"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
   },
   "dependencies": {
-    "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.9.3"
-  },
-  "devDependencies": {
-    "mongodb-memory-server": "^10.1.2"
+    "mongoose": "^8.9.5",
+    "socket.io": "^4.8.1"
   }
 }

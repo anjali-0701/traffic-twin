@@ -1,23 +1,27 @@
 {
   "name": "traffic-twin-client",
   "version": "1.0.0",
-  "description": "Traffic Twin frontend - React website with a 3D traffic simulation",
+  "private": true,
   "type": "module",
+  "description": "Traffic Twin frontend — React + Vite + Three.js (React Three Fiber)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@react-three/drei": "^9.114.0",
+    "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.17.10",
+    "lucide-react": "^0.469.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0",
-    "three": "^0.169.0"
+    "react-router-dom": "^6.28.1",
+    "recharts": "^2.15.0",
+    "socket.io-client": "^4.8.1",
+    "three": "^0.171.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^5.4.11"
+    "vite": "^6.0.7"
   }
 }

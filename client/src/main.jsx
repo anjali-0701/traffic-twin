@@ -1,12 +1,17 @@
-// This is where the React app starts. It puts our App on the page.
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
-import App from "./App.jsx";
-import "./styles.css";
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App.jsx';
+import { SimulationProvider } from './context/SimulationContext.jsx';
+import './styles/theme.css';
+import './styles/app.css';
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <BrowserRouter>
-    <App />
-  </BrowserRouter>
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <SimulationProvider>
+        <App />
+      </SimulationProvider>
+    </BrowserRouter>
+  </React.StrictMode>
 );
