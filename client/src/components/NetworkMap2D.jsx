@@ -38,7 +38,7 @@ export default function NetworkMap2D({
   }, [bounds]);
 
   if (!network || !vb) {
-    return <div className="grid place-items-center rounded-2xl border border-white/5 bg-black/20" style={{ height }}>
+    return <div className="grid place-items-center rounded-2xl border border-black/10 bg-black/5" style={{ height }}>
       <span className="text-sm text-muted">No network loaded</span>
     </div>;
   }
@@ -68,7 +68,7 @@ export default function NetworkMap2D({
   const strokeW = (l) => Math.max(1.2, (l.lanes || 1) * (1 + l.tier * 0.25)) * (vb.w / 1800);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/5 bg-[#120E2A]" style={{ height }}>
+    <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-[#EDEFF9]" style={{ height }}>
       <svg
         ref={svgRef} width="100%" height="100%" viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
         onWheel={onWheel} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={onUp}

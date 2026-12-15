@@ -40,7 +40,7 @@ export default function SettingsPage() {
           <div>
             <div className="font-medium">{user?.name || 'Guest user'}</div>
             <div className="text-sm text-muted">{user?.email || 'Not signed in'}</div>
-            {user?.role && <span className="chip mt-1 bg-white/5 text-muted">{user.role}</span>}
+            {user?.role && <span className="chip mt-1 bg-black/5 text-muted">{user.role}</span>}
           </div>
         </div>
       </Section>
@@ -51,7 +51,7 @@ export default function SettingsPage() {
             <div className="flex gap-2">
               {[0.5, 1, 2, 4].map((s) => (
                 <button key={s} onClick={() => upd('simSpeed', s)}
-                  className={`rounded-xl px-3 py-1.5 text-sm font-mono transition ${settings.simSpeed === s ? 'bg-violet-grad text-white' : 'border border-white/10 text-muted hover:text-warm'}`}>{s}x</button>
+                  className={`rounded-xl px-3 py-1.5 text-sm font-mono transition ${settings.simSpeed === s ? 'bg-violet-grad text-white' : 'border border-black/10 text-muted hover:text-warm'}`}>{s}x</button>
               ))}
             </div>
           </Field>
@@ -90,7 +90,7 @@ function Field({ icon: Icon, label, children }) {
 }
 function Toggle({ on, onClick }) {
   return (
-    <button onClick={onClick} className={`relative h-6 w-11 rounded-full transition ${on ? 'bg-violet-grad' : 'bg-white/10'}`}>
+    <button onClick={onClick} className={`relative h-6 w-11 rounded-full transition ${on ? 'bg-violet-grad' : 'bg-black/5'}`}>
       <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${on ? 'left-[22px]' : 'left-0.5'}`} />
     </button>
   );

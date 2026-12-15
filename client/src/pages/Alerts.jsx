@@ -41,7 +41,7 @@ export default function Alerts() {
       </div>
 
       <Section title="Incident feed" right={
-        <button onClick={() => setSev('all')} className="chip bg-white/5 text-muted"><Filter size={12} /> {sev}</button>
+        <button onClick={() => setSev('all')} className="chip bg-black/5 text-muted"><Filter size={12} /> {sev}</button>
       }>
         {filtered.length ? (
           <div className="space-y-2">
@@ -49,14 +49,14 @@ export default function Alerts() {
               const Icon = ICONS[inc.type] || BellRing;
               const color = SEV_COLOR[inc.severity] || 'smooth';
               return (
-                <div key={inc.id} className="flex items-start gap-3 rounded-xl border border-white/5 bg-black/20 p-3">
+                <div key={inc.id} className="flex items-start gap-3 rounded-xl border border-black/10 bg-black/5 p-3">
                   <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-lvl-${color}`} style={{ opacity: 0.9 }}>
-                    <Icon size={16} className="text-obsidian" />
+                    <Icon size={16} className="text-white" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <span className="truncate text-sm font-medium text-warm">{inc.message}</span>
-                      <span className={`chip shrink-0 lvl-${color}`} style={{ background: 'rgba(255,255,255,0.06)' }}>{inc.severity}</span>
+                      <span className={`chip shrink-0 lvl-${color}`} style={{ background: 'rgba(0,0,0,0.05)' }}>{inc.severity}</span>
                     </div>
                     <div className="mt-0.5 text-[11px] text-muted">{inc.type}{inc.nodeId ? ` · node ${inc.nodeId}` : ''} · sim t={inc.at}s</div>
                   </div>

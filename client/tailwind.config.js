@@ -1,30 +1,30 @@
-/** Aurora design system — a vibrant, colourful smart-city command centre on a deep indigo base. */
+/** Aurora Light — a bright, colourful smart-city command centre on a light background. */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        // deep indigo base (less flat-black, more alive)
-        obsidian: '#0D0B1F',
-        plum: '#1A1636',
-        charcoal: '#241E47',
+        // light base surfaces (these token names are reused everywhere)
+        obsidian: '#F4F6FF', // page background
+        plum: '#FFFFFF',     // cards
+        charcoal: '#EEF1FB', // secondary surface
         // vibrant accent family
         violet: { DEFAULT: '#8B5CF6', royal: '#7C3AED' },
-        lavender: '#B794FF',
+        lavender: '#A78BFA',
         blue: '#4F8CFF',
-        cyan: '#22D3EE',
-        pink: '#F472B6',
-        lime: '#A3E635',
+        cyan: '#06B6D4',
+        pink: '#EC4899',
+        lime: '#84CC16',
         orange: '#FB923C',
-        gold: { DEFAULT: '#FBBF24', soft: '#FFD27A' },
-        jade: '#2DD4BF',
-        warm: '#F5F3FF',
-        muted: '#A7A3D0',
-        // traffic status (bright, high-contrast)
-        smooth: '#34D399',
-        moderate: '#FBBF24',
-        heavy: '#FB923C',
-        critical: '#F43F5E',
+        gold: { DEFAULT: '#F59E0B', soft: '#FBBF24' },
+        jade: '#14B8A6',
+        warm: '#1E2140',    // main text (dark)
+        muted: '#6B7191',   // secondary text (grey)
+        // traffic status
+        smooth: '#10B981',
+        moderate: '#F59E0B',
+        heavy: '#F97316',
+        critical: '#EF4444',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
@@ -32,19 +32,18 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        // kept subtle on purpose - no big neon glow
-        luxe: '0 1px 3px rgba(0,0,0,0.35)',
-        glow: '0 1px 3px rgba(0,0,0,0.35)',
-        'glow-pink': '0 1px 3px rgba(0,0,0,0.35)',
+        // soft, colourful shadows for a nice (not flat) look on light backgrounds
+        luxe: '0 12px 32px -12px rgba(30, 40, 90, 0.18)',
+        glow: '0 10px 28px -10px rgba(139, 92, 246, 0.45)',
+        'glow-pink': '0 10px 28px -10px rgba(236, 72, 153, 0.40)',
       },
       backgroundImage: {
-        // flat solid colours (no gradients) so the UI looks hand-made, not glossy
-        'violet-grad': 'linear-gradient(#8B5CF6, #8B5CF6)',
-        'gold-grad': 'linear-gradient(#FBBF24, #FBBF24)',
-        'teal-grad': 'linear-gradient(#2DD4BF, #2DD4BF)',
-        'pink-grad': 'linear-gradient(#F472B6, #F472B6)',
-        'surface-grad': 'linear-gradient(#1A1636, #1A1636)',
-        'aurora': 'linear-gradient(#8B5CF6, #8B5CF6)',
+        'violet-grad': 'linear-gradient(135deg, #4F8CFF 0%, #8B5CF6 50%, #EC4899 100%)',
+        'gold-grad': 'linear-gradient(135deg, #FB923C 0%, #FBBF24 100%)',
+        'teal-grad': 'linear-gradient(135deg, #06B6D4 0%, #14B8A6 100%)',
+        'pink-grad': 'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)',
+        'surface-grad': 'linear-gradient(160deg, #FFFFFF 0%, #F7F8FF 100%)',
+        'aurora': 'linear-gradient(120deg, #4F8CFF 0%, #8B5CF6 30%, #EC4899 60%, #F59E0B 100%)',
       },
       keyframes: {
         'pulse-soft': { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.55 } },

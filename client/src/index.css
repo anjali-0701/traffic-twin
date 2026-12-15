@@ -4,59 +4,75 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
   html, body, #root { height: 100%; }
   body {
     @apply bg-obsidian text-warm font-sans antialiased;
+    /* soft colourful glow in the corners - subtle on a light background */
+    background-image:
+      radial-gradient(1100px 560px at 85% -10%, rgba(79, 140, 255, 0.10), transparent 60%),
+      radial-gradient(900px 520px at -8% 6%, rgba(139, 92, 246, 0.10), transparent 58%),
+      radial-gradient(800px 480px at 50% 118%, rgba(236, 72, 153, 0.08), transparent 55%);
+    background-attachment: fixed;
   }
   h1, h2, h3, h4 { font-family: "Space Grotesk", system-ui, sans-serif; }
-  ::selection { background: rgba(139, 92, 246, 0.35); }
+  ::selection { background: rgba(139, 92, 246, 0.25); }
   /* scrollbars */
-  * { scrollbar-width: thin; scrollbar-color: #3a3560 transparent; }
+  * { scrollbar-width: thin; scrollbar-color: #c7cbe6 transparent; }
   *::-webkit-scrollbar { width: 8px; height: 8px; }
-  *::-webkit-scrollbar-thumb { background: #3a3560; border-radius: 6px; }
+  *::-webkit-scrollbar-thumb { background: #c7cbe6; border-radius: 8px; }
 }
 
 @layer components {
-  /* flat, simple cards - no gradients or blur */
   .card {
-    @apply rounded-lg border border-white/10 bg-plum;
+    @apply rounded-2xl border border-black/5 bg-plum shadow-luxe;
   }
   .card-pad { @apply p-5; }
+  /* translucent panel for overlays on top of the 3D view */
   .glass {
-    @apply rounded-lg border border-white/10 bg-plum;
+    @apply rounded-xl border border-white/40 bg-white/70 backdrop-blur-md;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium
-           transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium
+           transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed;
   }
-  .btn-primary { @apply btn bg-violet text-white hover:bg-violet-royal; }
-  .btn-gold { @apply btn bg-gold text-obsidian font-semibold hover:brightness-105; }
-  .btn-ghost { @apply btn border border-white/15 bg-transparent text-warm hover:bg-white/5; }
-  .btn-danger { @apply btn border border-critical/40 bg-transparent text-critical hover:bg-critical/10; }
+  .btn-primary { @apply btn bg-violet-grad bg-[length:200%_auto] animate-gradient-pan text-white shadow-glow hover:brightness-105 active:scale-[0.98]; }
+  .btn-gold { @apply btn bg-gold-grad text-white font-semibold shadow-glow hover:brightness-105 active:scale-[0.98]; }
+  .btn-ghost { @apply btn border border-black/10 bg-white text-warm shadow-sm hover:bg-charcoal; }
+  .btn-danger { @apply btn border border-critical/30 bg-critical/10 text-critical hover:bg-critical/20; }
   .input {
-    @apply w-full rounded-md border border-white/15 bg-black/20 px-3.5 py-2.5 text-sm text-warm
-           placeholder:text-muted/60 outline-none transition focus:border-violet;
+    @apply w-full rounded-xl border border-black/10 bg-white px-3.5 py-2.5 text-sm text-warm
+           placeholder:text-muted/60 outline-none transition focus:border-violet focus:ring-2 focus:ring-violet/20;
   }
   .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-muted; }
   .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium; }
   .stat-value { @apply font-mono text-2xl font-semibold tracking-tight text-warm; }
   .section-title { @apply font-display text-lg font-semibold text-warm; }
   .nav-link {
-    @apply flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-muted transition-colors
-           hover:bg-white/5 hover:text-warm;
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition
+           hover:bg-charcoal hover:text-warm;
   }
-  .nav-link-active { @apply bg-white/10 text-warm; }
-  /* these were animated gradients before; now plain so the UI looks hand-made, not glossy */
-  .aurora-text { @apply text-warm; }
-  .card-accent { @apply border-t-2 border-violet/50; }
+  .nav-link-active { @apply bg-violet/10 text-violet-royal shadow-[inset_3px_0_0_0_#8B5CF6]; }
+  /* colourful gradient text + accent bar (the "nice" effects) */
+  .aurora-text {
+    background: linear-gradient(120deg, #4F8CFF, #8B5CF6, #EC4899, #F59E0B);
+    background-size: 220% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: gradient-pan 8s ease infinite;
+  }
+  .card-accent { position: relative; overflow: hidden; }
+  .card-accent::before {
+    content: ''; position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: linear-gradient(90deg, #4F8CFF, #8B5CF6, #EC4899, #F59E0B);
+    background-size: 220% auto; animation: gradient-pan 8s ease infinite;
+  }
 }
 
 /* traffic status helpers */
 .dot { width: 8px; height: 8px; border-radius: 9999px; display: inline-block; }
-.lvl-smooth { color: #34D399; } .bg-lvl-smooth { background: #34D399; }
-.lvl-moderate { color: #FBBF24; } .bg-lvl-moderate { background: #FBBF24; }
-.lvl-heavy { color: #FB923C; } .bg-lvl-heavy { background: #FB923C; }
-.lvl-critical { color: #F43F5E; } .bg-lvl-critical { background: #F43F5E; }
-.lvl-empty { color: #7b74a3; } .bg-lvl-empty { background: #352c57; }
+.lvl-smooth { color: #10B981; } .bg-lvl-smooth { background: #10B981; }
+.lvl-moderate { color: #F59E0B; } .bg-lvl-moderate { background: #F59E0B; }
+.lvl-heavy { color: #F97316; } .bg-lvl-heavy { background: #F97316; }
+.lvl-critical { color: #EF4444; } .bg-lvl-critical { background: #EF4444; }
+.lvl-empty { color: #9aa0c0; } .bg-lvl-empty { background: #dfe3f5; }

@@ -33,7 +33,7 @@ export default function Layout() {
   return (
     <div className="flex h-screen overflow-hidden">
       {/* Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-white/5 bg-plum/60 p-4 lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-black/10 bg-plum/60 p-4 lg:flex">
         <div className="mb-6 flex items-center gap-2.5 px-2">
           <div className="grid h-9 w-9 place-items-center rounded-xl bg-violet-grad shadow-glow">
             <Activity size={18} className="text-white" />
@@ -54,13 +54,13 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
-        <div className="mt-3 border-t border-white/5 pt-3">
+        <div className="mt-3 border-t border-black/10 pt-3">
           <div className="flex items-center justify-between px-2">
             <div className="min-w-0">
               <div className="truncate text-sm font-medium">{user?.name || 'Guest'}</div>
               <div className="truncate text-xs text-muted">{user?.email || 'not signed in'}</div>
             </div>
-            <button onClick={onLogout} className="rounded-lg p-2 text-muted hover:bg-white/5 hover:text-warm" title="Log out">
+            <button onClick={onLogout} className="rounded-lg p-2 text-muted hover:bg-black/5 hover:text-warm" title="Log out">
               <LogOut size={16} />
             </button>
           </div>
@@ -70,7 +70,7 @@ export default function Layout() {
       {/* Main */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Topbar */}
-        <header className="flex items-center gap-3 border-b border-white/5 bg-obsidian/70 px-4 py-3 backdrop-blur-md">
+        <header className="flex items-center gap-3 border-b border-black/10 bg-obsidian/70 px-4 py-3 backdrop-blur-md">
           <div className="flex items-center gap-2 text-xs">
             <span className={`dot ${connected ? 'bg-jade animate-pulse-soft' : 'bg-critical'}`} />
             <span className="text-muted">{connected ? 'Live' : 'Offline'}</span>
@@ -81,7 +81,7 @@ export default function Layout() {
           </div>
 
           <div className="ml-auto flex items-center gap-2">
-            <div className="hidden items-center gap-3 rounded-xl border border-white/5 bg-white/5 px-3 py-1.5 text-xs md:flex">
+            <div className="hidden items-center gap-3 rounded-xl border border-black/10 bg-black/5 px-3 py-1.5 text-xs md:flex">
               <span className="text-muted">Vehicles</span>
               <span className="font-mono text-warm">{metrics?.vehicles ?? '—'}</span>
               <span className="text-muted">·</span>
@@ -89,19 +89,19 @@ export default function Layout() {
               <span className="font-mono text-warm">{metrics ? Math.round(metrics.congestionIndex * 100) + '%' : '—'}</span>
             </div>
 
-            <div className="flex items-center gap-1 rounded-xl border border-white/5 bg-white/5 p-1">
+            <div className="flex items-center gap-1 rounded-xl border border-black/10 bg-black/5 p-1">
               <button
                 onClick={() => control(running ? 'pause' : 'resume')}
-                className="rounded-lg p-1.5 text-warm hover:bg-white/10" title={running ? 'Pause' : 'Resume'}
+                className="rounded-lg p-1.5 text-warm hover:bg-black/5" title={running ? 'Pause' : 'Resume'}
               >
                 {running ? <Pause size={15} /> : <Play size={15} />}
               </button>
-              <button onClick={() => control('reset')} className="rounded-lg p-1.5 text-muted hover:bg-white/10 hover:text-warm" title="Reset">
+              <button onClick={() => control('reset')} className="rounded-lg p-1.5 text-muted hover:bg-black/5 hover:text-warm" title="Reset">
                 <RotateCcw size={15} />
               </button>
             </div>
 
-            <div className="flex items-center gap-1 rounded-xl border border-white/5 bg-white/5 p-1">
+            <div className="flex items-center gap-1 rounded-xl border border-black/10 bg-black/5 p-1">
               {SPEEDS.map((s) => (
                 <button
                   key={s} onClick={() => control('speed', { speed: s })}

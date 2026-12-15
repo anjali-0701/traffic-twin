@@ -105,11 +105,11 @@ export default function LandingCity() {
       <pointLight position={[-12, 9, -10]} intensity={90} color="#4F8CFF" />
       <pointLight position={[12, 7, 12]} intensity={80} color="#F472B6" />
       <pointLight position={[0, 6, -14]} intensity={60} color="#2DD4BF" />
-      <fog attach="fog" args={['#0D0B1F', 26, 54]} />
+      <fog attach="fog" args={['#EEF2FF', 26, 54]} />
       <Rig>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
           <planeGeometry args={[60, 60]} />
-          <meshStandardMaterial color="#140F2E" metalness={0.4} roughness={0.7} />
+          <meshStandardMaterial color="#DCE2F5" metalness={0.4} roughness={0.7} />
         </mesh>
         <Buildings />
         <Traffic />

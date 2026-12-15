@@ -104,7 +104,7 @@ function CompareRow({ label, cur, d, invert }) {
   const worse = invert ? d < 0 : d > 0;
   const color = d == null || d === 0 ? 'text-muted' : worse ? 'text-critical' : 'text-jade';
   return (
-    <div className="flex items-center justify-between border-b border-white/5 pb-2">
+    <div className="flex items-center justify-between border-b border-black/10 pb-2">
       <span className="text-muted">{label}</span>
       <span className="flex items-center gap-2">
         <span className="font-mono text-warm">{cur}</span>

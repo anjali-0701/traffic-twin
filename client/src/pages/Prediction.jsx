@@ -6,7 +6,7 @@ import {
 import { SimAPI } from '../services/api.js';
 import { Section, Spinner, Empty } from '../components/ui.jsx';
 
-const tooltipStyle = { background: '#1D1823', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, fontSize: 12 };
+const tooltipStyle = { background: '#FFFFFF', border: '1px solid rgba(0,0,0,0.08)', color: '#1E2140', borderRadius: 12, fontSize: 12 };
 const METHODS = [
   { key: 'exponential_smoothing', label: 'Exponential smoothing (Holt)' },
   { key: 'moving_average', label: 'Moving average' },
@@ -64,7 +64,7 @@ export default function Prediction() {
           <Section title="Forecast">
             <ResponsiveContainer width="100%" height={320}>
               <ComposedChart data={chartData} margin={{ left: -10, right: 10, top: 10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" />
                 <XAxis dataKey="t" tick={{ fill: '#A8A0AE', fontSize: 11 }} tickFormatter={(v) => `+${v}s`} />
                 <YAxis tick={{ fill: '#A8A0AE', fontSize: 11 }} />
                 <Tooltip contentStyle={tooltipStyle} />
@@ -94,4 +94,4 @@ export default function Prediction() {
   );
 }
 
-function Row({ k, v }) { return <div className="flex justify-between border-b border-white/5 pb-1.5"><span className="text-muted">{k}</span><span className="font-mono text-warm">{v}</span></div>; }
+function Row({ k, v }) { return <div className="flex justify-between border-b border-black/10 pb-1.5"><span className="text-muted">{k}</span><span className="font-mono text-warm">{v}</span></div>; }

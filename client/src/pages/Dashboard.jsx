@@ -10,7 +10,7 @@ import { SimAPI } from '../services/api.js';
 import { StatCard, Section, LevelBadge, Empty } from '../components/ui.jsx';
 import { CHART_COLORS, VEHICLE_COLORS, fmt } from '../lib/format.js';
 
-const tooltipStyle = { background: '#1D1823', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, fontSize: 12 };
+const tooltipStyle = { background: '#FFFFFF', border: '1px solid rgba(0,0,0,0.08)', color: '#1E2140', borderRadius: 12, fontSize: 12 };
 
 export default function Dashboard() {
   const { metrics, incidents } = useSim();
@@ -76,7 +76,7 @@ export default function Dashboard() {
                     <stop offset="100%" stopColor="#A78BFA" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" />
                 <XAxis dataKey="t" tick={{ fill: '#A8A0AE', fontSize: 11 }} tickFormatter={(v) => `${v}s`} />
                 <YAxis tick={{ fill: '#A8A0AE', fontSize: 11 }} domain={[0, 100]} />
                 <Tooltip contentStyle={tooltipStyle} formatter={(v, n) => [n === 'congestion' ? `${v}%` : v, n]} />
@@ -99,7 +99,7 @@ export default function Dashboard() {
           ) : <Empty title="No vehicles yet" />}
           <div className="mt-2 flex flex-wrap gap-2">
             {pieData.map((e) => (
-              <span key={e.name} className="chip bg-white/5 text-muted">
+              <span key={e.name} className="chip bg-black/5 text-muted">
                 <span className="dot" style={{ background: VEHICLE_COLORS[e.name] || CHART_COLORS[0] }} />{e.name} {e.value}
               </span>
             ))}
@@ -113,7 +113,7 @@ export default function Dashboard() {
           {trendData.length > 1 ? (
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={trendData} margin={{ left: -20, right: 8, top: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" />
                 <XAxis dataKey="t" tick={{ fill: '#A8A0AE', fontSize: 11 }} tickFormatter={(v) => `${v}s`} />
                 <YAxis tick={{ fill: '#A8A0AE', fontSize: 11 }} />
                 <Tooltip contentStyle={tooltipStyle} />
@@ -134,14 +134,14 @@ export default function Dashboard() {
                     <LevelBadge level={lvl} />
                     <span className="font-mono text-muted">{count}</span>
                   </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-white/5">
+                  <div className="h-1.5 overflow-hidden rounded-full bg-black/5">
                     <div className={`h-full bg-lvl-${lvl}`} style={{ width: `${(count / total) * 100}%` }} />
                   </div>
                 </div>
               );
             })}
           </div>
-          <div className="mt-4 rounded-xl border border-white/5 bg-black/20 p-3 text-xs text-muted">
+          <div className="mt-4 rounded-xl border border-black/10 bg-black/5 p-3 text-xs text-muted">
             Intelligent recommendations
             <ul className="mt-2 space-y-1.5">
               {recommendations.map((r) => <li key={r} className="flex gap-2 text-warm"><span className="text-lavender">›</span>{r}</li>)}
@@ -153,7 +153,7 @@ export default function Dashboard() {
           {incidents.length ? (
             <div className="space-y-2">
               {incidents.slice(0, 7).map((inc) => (
-                <div key={inc.id} className="flex items-start gap-3 rounded-xl border border-white/5 bg-black/20 p-3">
+                <div key={inc.id} className="flex items-start gap-3 rounded-xl border border-black/10 bg-black/5 p-3">
                   <span className={`mt-1 dot bg-lvl-${inc.severity === 'critical' ? 'critical' : inc.severity === 'warning' ? 'heavy' : 'smooth'}`} />
                   <div className="min-w-0">
                     <div className="truncate text-sm text-warm">{inc.message}</div>

@@ -47,7 +47,7 @@ function Roads({ network }) {
 
   return (
     <mesh geometry={geom}>
-      <meshStandardMaterial color="#2a2450" roughness={0.85} metalness={0.15} polygonOffset polygonOffsetFactor={-1} />
+      <meshStandardMaterial color="#8891b8" roughness={0.85} metalness={0.15} polygonOffset polygonOffsetFactor={-1} />
     </mesh>
   );
 }

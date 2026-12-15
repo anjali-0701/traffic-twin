@@ -7,7 +7,7 @@ import { SimAPI } from '../services/api.js';
 import { Section, LevelBadge, Empty, Spinner } from '../components/ui.jsx';
 import { fmt, CHART_COLORS } from '../lib/format.js';
 
-const tooltipStyle = { background: '#1D1823', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, fontSize: 12 };
+const tooltipStyle = { background: '#FFFFFF', border: '1px solid rgba(0,0,0,0.08)', color: '#1E2140', borderRadius: 12, fontSize: 12 };
 
 export default function Analytics() {
   const [data, setData] = useState(null);
@@ -38,7 +38,7 @@ export default function Analytics() {
           {trend.length > 1 ? (
             <ResponsiveContainer width="100%" height={260}>
               <LineChart data={trend} margin={{ left: -18, right: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" />
                 <XAxis dataKey="tStart" tick={{ fill: '#A8A0AE', fontSize: 11 }} tickFormatter={(v) => `${v}s`} />
                 <YAxis yAxisId="l" tick={{ fill: '#A8A0AE', fontSize: 11 }} />
                 <YAxis yAxisId="r" orientation="right" tick={{ fill: '#A8A0AE', fontSize: 11 }} />
@@ -55,7 +55,7 @@ export default function Analytics() {
           {trend.length > 1 ? (
             <ResponsiveContainer width="100%" height={260}>
               <BarChart data={trend} margin={{ left: -18, right: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" />
                 <XAxis dataKey="tStart" tick={{ fill: '#A8A0AE', fontSize: 11 }} tickFormatter={(v) => `${v}s`} />
                 <YAxis tick={{ fill: '#A8A0AE', fontSize: 11 }} />
                 <Tooltip contentStyle={tooltipStyle} />
@@ -73,7 +73,7 @@ export default function Analytics() {
           {data.topCongestedLinks?.length ? (
             <div className="space-y-2">
               {data.topCongestedLinks.map((l) => (
-                <div key={l.id} className="flex items-center justify-between rounded-xl border border-white/5 bg-black/20 px-3 py-2 text-sm">
+                <div key={l.id} className="flex items-center justify-between rounded-xl border border-black/10 bg-black/5 px-3 py-2 text-sm">
                   <span className="truncate">{l.name}</span>
                   <span className="flex items-center gap-3">
                     <span className="font-mono text-xs text-muted">{l.count} veh · {Math.round(l.speedRatio * 100)}%</span>
@@ -93,7 +93,7 @@ export default function Analytics() {
               </thead>
               <tbody>
                 {data.scenarioComparison.map((s) => (
-                  <tr key={s.scenario} className="border-t border-white/5">
+                  <tr key={s.scenario} className="border-t border-black/10">
                     <td className="py-2 capitalize">{s.scenario}</td>
                     <td className="font-mono">{fmt(s.avgSpeedKmh, 1)}</td>
                     <td className="font-mono">{Math.round(s.congestionIndex * 100)}%</td>

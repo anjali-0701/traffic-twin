@@ -81,7 +81,7 @@ export default function GeoTwin() {
             <div className="mt-3 max-h-64 space-y-2 overflow-y-auto">
               {results.map((r, i) => (
                 <button key={i} onClick={() => loadArea(r)} disabled={loadingArea}
-                  className="w-full rounded-xl border border-white/5 bg-black/20 p-3 text-left text-sm transition hover:border-lavender/40 hover:bg-white/5">
+                  className="w-full rounded-xl border border-black/10 bg-black/5 p-3 text-left text-sm transition hover:border-lavender/40 hover:bg-black/5">
                   <div className="flex items-start gap-2">
                     <MapPin size={14} className="mt-0.5 shrink-0 text-lavender" />
                     <span className="line-clamp-2 text-warm">{r.name}</span>
@@ -97,7 +97,7 @@ export default function GeoTwin() {
               <button onClick={save} disabled={!network} className="btn-ghost mb-3 w-full"><Save size={15} /> Save current area</button>
               <div className="space-y-2">
                 {areas.map((a) => (
-                  <div key={a._id} className="flex items-center justify-between rounded-xl border border-white/5 bg-black/20 p-2.5 text-sm">
+                  <div key={a._id} className="flex items-center justify-between rounded-xl border border-black/10 bg-black/5 p-2.5 text-sm">
                     <button className="min-w-0 text-left" onClick={() => GeoAPI.loadArea(a._id)}>
                       <div className="truncate text-warm">{a.name}</div>
                       <div className="text-[11px] text-muted">{a.stats?.lengthKm} km · {a.source}</div>

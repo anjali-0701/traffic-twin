@@ -42,7 +42,7 @@ export default function Reports() {
 
       {report ? (
         <div className="card card-pad space-y-6 print:border-0 print:shadow-none">
-          <header className="border-b border-white/10 pb-4">
+          <header className="border-b border-black/10 pb-4">
             <div className="flex items-center gap-2 text-lavender"><FileText size={18} /><span className="text-xs uppercase tracking-widest">Traffic Twin Report</span></div>
             <h2 className="mt-2 font-display text-2xl font-semibold capitalize">{KINDS.find((k) => k[0] === report.kind)?.[1] || report.kind}</h2>
             <p className="text-sm text-muted">{report.area || 'Sample network'} · {report.source} · generated {new Date(report.generatedAt).toLocaleString()}</p>
@@ -52,7 +52,7 @@ export default function Reports() {
             <h3 className="section-title mb-3">Key metrics</h3>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {Object.entries(report.summary).map(([k, v]) => (
-                <div key={k} className="rounded-xl border border-white/5 bg-black/20 p-3">
+                <div key={k} className="rounded-xl border border-black/10 bg-black/5 p-3">
                   <div className="text-[11px] uppercase tracking-wide text-muted">{k.replace(/([A-Z])/g, ' $1')}</div>
                   <div className="mt-1 font-mono text-lg text-warm">{typeof v === 'number' && k === 'congestionIndex' ? Math.round(v * 100) + '%' : fmt(v, k.includes('Speed') || k.includes('Wait') ? 1 : 0)}</div>
                 </div>
@@ -65,7 +65,7 @@ export default function Reports() {
               <h3 className="section-title mb-3">Most congested corridors</h3>
               <div className="space-y-2">
                 {report.topCongestedLinks.slice(0, 6).map((l) => (
-                  <div key={l.id} className="flex items-center justify-between rounded-lg border border-white/5 px-3 py-2 text-sm">
+                  <div key={l.id} className="flex items-center justify-between rounded-lg border border-black/10 px-3 py-2 text-sm">
                     <span>{l.name}</span><span className="flex items-center gap-3"><span className="font-mono text-xs text-muted">{Math.round(l.speedRatio * 100)}% free-flow</span><LevelBadge level={l.level} /></span>
                   </div>
                 ))}

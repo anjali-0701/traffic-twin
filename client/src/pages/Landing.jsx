@@ -34,7 +34,7 @@ export default function Landing() {
   return (
     <div className="min-h-screen">
       {/* Nav */}
-      <header className="sticky top-0 z-20 border-b border-white/5 bg-obsidian/70 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-black/10 bg-obsidian/70 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5">
           <div className="flex items-center gap-2.5">
             <div className="grid h-9 w-9 place-items-center rounded-md bg-violet">
@@ -54,11 +54,11 @@ export default function Landing() {
         <div className="absolute inset-0 -z-0 h-[560px] opacity-80">
           <Suspense fallback={null}><LandingCity /></Suspense>
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/30 via-obsidian/40 to-obsidian" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/55 via-obsidian/50 to-obsidian" />
         <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-24 text-center">
           <motion.span
             initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-            className="chip mx-auto mb-6 w-fit border border-white/10 bg-white/5 text-lavender"
+            className="chip mx-auto mb-6 w-fit border border-black/10 bg-black/5 text-lavender"
           >
             <Radio size={13} /> Urban Mobility Intelligence Platform
           </motion.span>
@@ -120,7 +120,7 @@ export default function Landing() {
       </section>
 
       {/* How it works */}
-      <section className="border-y border-white/5 bg-plum/30 py-20">
+      <section className="border-y border-black/10 bg-plum/30 py-20">
         <div className="mx-auto max-w-7xl px-5">
           <div className="mb-12 text-center">
             <h2 className="font-display text-3xl font-semibold">How the digital twin works</h2>
@@ -173,7 +173,7 @@ export default function Landing() {
                 ['Routing', 'Dijkstra · A*'],
                 ['Model', 'IDM car-following'],
               ].map(([k, v]) => (
-                <div key={k} className="rounded-xl border border-white/5 bg-black/20 px-3 py-2.5">
+                <div key={k} className="rounded-xl border border-black/10 bg-black/5 px-3 py-2.5">
                   <div className="text-xs uppercase tracking-wide text-muted">{k}</div>
                   <div className="mt-0.5 font-medium text-warm">{v}</div>
                 </div>
@@ -196,7 +196,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <footer className="border-t border-white/5 py-8 text-center text-xs text-muted">
+      <footer className="border-t border-black/10 py-8 text-center text-xs text-muted">
         Traffic Twin · AI-Assisted Urban Traffic Digital Twin · Map data © OpenStreetMap contributors (ODbL)
       </footer>
     </div>

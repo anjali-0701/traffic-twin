@@ -93,7 +93,7 @@ export default function RouteManagement() {
                 <Row k="Links" v={route.links.length} />
                 <div className="pt-1">
                   <div className="label">Congestion exposure (m)</div>
-                  <div className="mt-1 flex h-2 overflow-hidden rounded-full bg-white/5">
+                  <div className="mt-1 flex h-2 overflow-hidden rounded-full bg-black/5">
                     {['smooth', 'moderate', 'heavy', 'critical', 'empty'].map((lvl) => {
                       const tot = Object.values(route.congestionExposureM).reduce((a, b) => a + b, 0) || 1;
                       return <div key={lvl} style={{ width: `${(route.congestionExposureM[lvl] || 0) / tot * 100}%`, background: LEVEL_COLORS[lvl] }} />;
@@ -111,7 +111,7 @@ export default function RouteManagement() {
                 <tbody>
                   {MODES.map((m) => {
                     const r = compare[m.key];
-                    return <tr key={m.key} className="border-t border-white/5">
+                    return <tr key={m.key} className="border-t border-black/10">
                       <td className="py-1.5">{m.label.split(' ')[0]}</td>
                       <td className="font-mono">{r?.ok ? `${fmt(r.distanceKm, 2)}km` : '—'}</td>
                       <td className="font-mono">{r?.ok ? fmtTime(r.estimatedTimeSec) : '—'}</td>
@@ -131,4 +131,4 @@ export default function RouteManagement() {
   );
 }
 
-function Row({ k, v }) { return <div className="flex justify-between border-b border-white/5 pb-1.5"><span className="text-muted">{k}</span><span className="font-mono text-warm">{v}</span></div>; }
+function Row({ k, v }) { return <div className="flex justify-between border-b border-black/10 pb-1.5"><span className="text-muted">{k}</span><span className="font-mono text-warm">{v}</span></div>; }

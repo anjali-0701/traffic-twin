@@ -77,7 +77,7 @@ export default function Intersections() {
               <tbody>
                 {filtered.map((r) => (
                   <tr key={r.id} onClick={() => setSelected({ nodeId: r.id, linkId: null })}
-                    className={`cursor-pointer border-b border-white/5 transition hover:bg-white/5 ${selected.nodeId === r.id ? 'bg-violet/15' : ''}`}>
+                    className={`cursor-pointer border-b border-black/10 transition hover:bg-black/5 ${selected.nodeId === r.id ? 'bg-violet/15' : ''}`}>
                     <td className="px-2 py-2 font-mono text-xs">{r.id}{r.signalized && <span className="ml-1 text-lavender">●</span>}</td>
                     <td className="px-2 py-2">{r.connectedRoads}</td>
                     <td className="px-2 py-2 font-mono">{r.vehicleCount}</td>
@@ -102,7 +102,7 @@ export default function Intersections() {
                 <div className="flex items-center justify-between"><span className="text-muted">Vehicles / queue</span><span className="font-mono">{selRow.vehicleCount} / {selRow.queueLength}</span></div>
                 <div className="flex items-center justify-between"><span className="text-muted">Avg wait</span><span className="font-mono">{fmt(selRow.avgWaitSec, 1)} s</span></div>
                 {selRow.signal && (
-                  <div className="rounded-xl border border-white/5 bg-black/20 p-3 text-xs">
+                  <div className="rounded-xl border border-black/10 bg-black/5 p-3 text-xs">
                     <div className="mb-1 flex justify-between"><span className="text-muted">Mode</span><span className={selRow.signal.mode === 'failed' ? 'text-critical' : 'text-jade'}>{selRow.signal.mode}</span></div>
                     <div className="mb-1 flex justify-between"><span className="text-muted">Cycle</span><span className="font-mono">{selRow.signal.cycleLength}s</span></div>
                     <div className="flex justify-between"><span className="text-muted">Green split</span><span className="font-mono">{selRow.signal.greenDurations?.map((g) => Math.round(g)).join(' / ')}s</span></div>

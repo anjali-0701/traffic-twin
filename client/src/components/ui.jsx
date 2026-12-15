@@ -62,7 +62,7 @@ export function Spinner({ label }) {
 
 export function Empty({ title, hint }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-black/10 py-12 text-center">
       <div className="text-sm font-medium text-warm">{title}</div>
       {hint && <div className="mt-1 max-w-sm text-xs text-muted">{hint}</div>}
     </div>
