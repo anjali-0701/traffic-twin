@@ -41,7 +41,7 @@ This file tracks what is built so work can resume from the exact point if a sess
 - [~] Automated sim tests pass (7). Not yet clicked through every page manually in a real browser (Incidents, Signals, Help only compile-checked).
 
 ## Phase 4 — Git
-- [ ] .gitignore verified, init repo, commit, push (WAITING for user's GitHub URL)
+- [x] Pushed to https://github.com/anjali-0701/traffic-twin (main, c1a7b90)
 
 ## Notes / decisions
 - Server-authoritative sim @ ~20Hz, client interpolates for smooth 3D.
