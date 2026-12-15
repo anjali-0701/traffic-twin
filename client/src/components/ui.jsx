@@ -19,24 +19,33 @@ export function Section({ title, right, children, className = '' }) {
   );
 }
 
+const ACCENTS = {
+  lavender: '#B794FF', gold: '#FBBF24', jade: '#2DD4BF', critical: '#F43F5E',
+  blue: '#4F8CFF', pink: '#F472B6', cyan: '#22D3EE', lime: '#A3E635', orange: '#FB923C',
+};
+
 export function StatCard({ icon: Icon, label, value, unit, sub, accent = 'lavender' }) {
-  const accentMap = {
-    lavender: 'text-lavender', gold: 'text-gold', jade: 'text-jade', critical: 'text-critical',
-  };
+  const color = ACCENTS[accent] || ACCENTS.lavender;
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
       className="card card-pad relative overflow-hidden"
+      style={{ boxShadow: `inset 0 0 0 1px ${color}18` }}
     >
-      <div className="flex items-start justify-between">
+      <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full blur-2xl" style={{ background: `${color}33` }} />
+      <div className="relative flex items-start justify-between">
         <span className="text-xs font-medium uppercase tracking-wide text-muted">{label}</span>
-        {Icon && <Icon size={18} className={accentMap[accent] || 'text-lavender'} />}
+        {Icon && (
+          <span className="grid h-9 w-9 place-items-center rounded-xl" style={{ background: `${color}22`, color }}>
+            <Icon size={18} />
+          </span>
+        )}
       </div>
-      <div className="mt-3 flex items-baseline gap-1.5">
-        <span className="stat-value">{value}</span>
+      <div className="relative mt-3 flex items-baseline gap-1.5">
+        <span className="stat-value" style={{ color }}>{value}</span>
         {unit && <span className="text-sm text-muted">{unit}</span>}
       </div>
-      {sub && <div className="mt-1 text-xs text-muted">{sub}</div>}
+      {sub && <div className="relative mt-1 text-xs text-muted">{sub}</div>}
     </motion.div>
   );
 }

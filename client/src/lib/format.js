@@ -1,18 +1,18 @@
 export const LEVELS = ['smooth', 'moderate', 'heavy', 'critical', 'empty'];
 
 export const LEVEL_COLORS = {
-  smooth: '#49C9B0',
-  moderate: '#E5C58B',
-  heavy: '#E87C5A',
-  critical: '#C8384F',
-  empty: '#3a3042',
+  smooth: '#34D399',
+  moderate: '#FBBF24',
+  heavy: '#FB923C',
+  critical: '#F43F5E',
+  empty: '#352c57',
 };
 
 export const LEVEL_LABEL = {
   smooth: 'Smooth', moderate: 'Moderate', heavy: 'Heavy', critical: 'Critical', empty: 'Clear',
 };
 
-export const CHART_COLORS = ['#A78BFA', '#D1A45B', '#49C9B0', '#E87C5A', '#7546A6', '#E5C58B'];
+export const CHART_COLORS = ['#4F8CFF', '#8B5CF6', '#F472B6', '#2DD4BF', '#FBBF24', '#A3E635', '#22D3EE', '#FB923C'];
 
 export const fmt = (n, d = 0) => (n == null || Number.isNaN(n) ? '—' : Number(n).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d }));
 
@@ -24,10 +24,10 @@ export const fmtTime = (sec) => {
 };
 
 export const VEHICLE_COLORS = {
-  car: '#A78BFA',
-  motorcycle: '#E5C58B',
-  bus: '#49C9B0',
-  truck: '#D1A45B',
-  auto: '#7546A6',
-  emergency: '#C8384F',
+  car: '#4F8CFF',
+  motorcycle: '#A3E635',
+  bus: '#2DD4BF',
+  truck: '#FBBF24',
+  auto: '#F472B6',
+  emergency: '#F43F5E',
 };

@@ -61,20 +61,21 @@ export default function Twin3D() {
         </div>
       </div>
 
-      <div ref={wrapRef} className="relative overflow-hidden rounded-2xl border border-white/5 bg-[#0b090e]" style={{ height: '72vh' }}>
+      <div ref={wrapRef} className="relative overflow-hidden rounded-2xl border border-white/5 bg-[#0D0B1F]" style={{ height: '72vh' }}>
         <Canvas dpr={[1, 1.8]} camera={{ position: [250, 200, 250], fov: 45, near: 0.5, far: 8000 }}
           onCreated={({ camera }) => { cameraRef.current = camera; }}
           gl={{ antialias: true }}>
-          <color attach="background" args={['#0b090e']} />
-          <fog attach="fog" args={['#0b090e', extent * 1.5, extent * 4]} />
-          <ambientLight intensity={0.55} />
-          <directionalLight position={[extent, extent * 1.2, extent * 0.5]} intensity={1.15} color="#E5C58B" castShadow />
-          <directionalLight position={[-extent, extent, -extent]} intensity={0.4} color="#7546A6" />
+          <color attach="background" args={['#0D0B1F']} />
+          <fog attach="fog" args={['#0D0B1F', extent * 1.5, extent * 4]} />
+          <ambientLight intensity={0.6} />
+          <directionalLight position={[extent, extent * 1.2, extent * 0.5]} intensity={1.15} color="#FFD27A" castShadow />
+          <directionalLight position={[-extent, extent, -extent]} intensity={0.5} color="#4F8CFF" />
+          <pointLight position={[0, extent * 0.5, 0]} intensity={extent * extent * 0.08} color="#8B5CF6" distance={extent * 4} />
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]}>
             <planeGeometry args={[extent * 8, extent * 8]} />
-            <meshStandardMaterial color="#0d0b11" roughness={1} />
+            <meshStandardMaterial color="#140F2E" roughness={1} />
           </mesh>
-          <gridHelper args={[extent * 6, 60, '#1a1620', '#141019']} position={[0, -0.04, 0]} />
+          <gridHelper args={[extent * 6, 60, '#2a2250', '#1b1640']} position={[0, -0.04, 0]} />
           <Suspense fallback={null}>
             <TwinScene
               network={network} linkStats={linkStats}

@@ -46,21 +46,21 @@ export default function Dashboard() {
     <div className="space-y-5">
       <div className="flex items-end justify-between">
         <div>
-          <h1 className="font-display text-2xl font-semibold">Command Centre</h1>
+          <h1 className="font-display text-2xl font-semibold aurora-text">Command Centre</h1>
           <p className="text-sm text-muted">Live network state · {dash?.area || 'sample network'}</p>
         </div>
       </div>
 
       {/* KPI grid */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-5">
-        <StatCard icon={Car} label="Total Vehicles" value={fmt(m?.vehicles)} sub={`${fmt(m?.movingCount)} moving`} />
+        <StatCard icon={Car} label="Total Vehicles" value={fmt(m?.vehicles)} sub={`${fmt(m?.movingCount)} moving`} accent="blue" />
         <StatCard icon={TrafficCone} label="Active Intersections" value={fmt(m?.intersections)} sub={`${fmt(m?.signals)} signalised`} accent="gold" />
-        <StatCard icon={Waypoints} label="Avg Density" value={fmt(avgDensity, 1)} unit="v/km/ln" accent="jade" />
-        <StatCard icon={Gauge} label="Congestion Index" value={m ? Math.round(m.congestionIndex * 100) : '—'} unit="%" accent={m?.congestionIndex > 0.5 ? 'critical' : 'lavender'} />
+        <StatCard icon={Waypoints} label="Avg Density" value={fmt(avgDensity, 1)} unit="v/km/ln" accent="cyan" />
+        <StatCard icon={Gauge} label="Congestion Index" value={m ? Math.round(m.congestionIndex * 100) : '—'} unit="%" accent={m?.congestionIndex > 0.5 ? 'critical' : 'pink'} />
         <StatCard icon={Activity} label="Avg Speed" value={fmt(m?.avgSpeedKmh, 1)} unit="km/h" accent="jade" />
-        <StatCard icon={Timer} label="Avg Wait Time" value={fmt(m?.avgWaitSec, 1)} unit="s" />
-        <StatCard icon={ArrowUpRight} label="Throughput" value={fmt(m?.throughputPerHour)} unit="/h" accent="gold" sub={`${fmt(m?.completedTrips)} trips done`} />
-        <StatCard icon={AlertTriangle} label="Active Incidents" value={fmt(m?.activeIncidents)} accent={m?.activeIncidents ? 'critical' : 'lavender'} />
+        <StatCard icon={Timer} label="Avg Wait Time" value={fmt(m?.avgWaitSec, 1)} unit="s" accent="lavender" />
+        <StatCard icon={ArrowUpRight} label="Throughput" value={fmt(m?.throughputPerHour)} unit="/h" accent="lime" sub={`${fmt(m?.completedTrips)} trips done`} />
+        <StatCard icon={AlertTriangle} label="Active Incidents" value={fmt(m?.activeIncidents)} accent={m?.activeIncidents ? 'critical' : 'orange'} />
         <StatCard icon={HeartPulse} label="Network Health" value={fmt(m?.networkHealth)} unit="/100" accent={m?.networkHealth < 50 ? 'critical' : 'jade'} />
       </div>
 
