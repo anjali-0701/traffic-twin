@@ -1,15 +1,16 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-// This runs the React website. The "proxy" line sends any request that starts
-// with /api to our backend server on port 5000, so the website and server work
-// together during development.
+// Proxy API + Socket.IO to the backend during development so the client can use
+// same-origin relative URLs ("/api", "/socket.io").
 export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
     proxy: {
-      "/api": "http://localhost:5000",
+      '/api': { target: 'http://localhost:5000', changeOrigin: true },
+      '/socket.io': { target: 'http://localhost:5000', ws: true, changeOrigin: true },
     },
   },
+  build: { outDir: 'dist', sourcemap: false, chunkSizeWarningLimit: 1200 },
 });

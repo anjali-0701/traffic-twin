@@ -1,50 +1,69 @@
-// The main app: the top navbar and the different pages.
-import { useState, useEffect } from "react";
-import { Routes, Route, NavLink, useNavigate } from "react-router-dom";
-import { api, isLoggedIn, logout } from "./api.js";
+import { Suspense, lazy } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { useAuth } from './context/AuthContext.jsx';
+import { SimProvider } from './context/SimContext.jsx';
+import Layout from './components/Layout.jsx';
+import { Spinner } from './components/ui.jsx';
 
-import Home from "./pages/Home.jsx";
-import Simulation from "./pages/Simulation.jsx";
-import Dashboard from "./pages/Dashboard.jsx";
-import Login from "./pages/Login.jsx";
+import Landing from './pages/Landing.jsx';
+import Login from './pages/Login.jsx';
+import Register from './pages/Register.jsx';
+import Dashboard from './pages/Dashboard.jsx';
+import GeoTwin from './pages/GeoTwin.jsx';
+// 3D twin pulls in Three.js — load it only when the route is visited
+const Twin3D = lazy(() => import('./pages/Twin3D.jsx'));
+import ScenarioLab from './pages/ScenarioLab.jsx';
+import Intersections from './pages/Intersections.jsx';
+import RouteManagement from './pages/RouteManagement.jsx';
+import Prediction from './pages/Prediction.jsx';
+import Analytics from './pages/Analytics.jsx';
+import Alerts from './pages/Alerts.jsx';
+import Reports from './pages/Reports.jsx';
+import SettingsPage from './pages/Settings.jsx';
+
+function isAllowed(user) {
+  return !!user || localStorage.getItem('tt_guest') === '1';
+}
+
+function Protected({ children }) {
+  const { user, loading } = useAuth();
+  const location = useLocation();
+  if (loading) {
+    return <div className="grid h-screen place-items-center"><Spinner label="Loading Traffic Twin…" /></div>;
+  }
+  if (!isAllowed(user)) return <Navigate to="/login" state={{ from: location }} replace />;
+  return children;
+}
 
 export default function App() {
-  const [user, setUser] = useState(null);   // the logged-in user's name, or null
-  const navigate = useNavigate();
-
-  // When the app opens, if we have a saved token, ask the server who we are.
-  useEffect(() => {
-    if (isLoggedIn()) {
-      api.me().then((u) => setUser(u.name)).catch(() => logout());
-    }
-  }, []);
-
-  function handleLogout() {
-    logout();
-    setUser(null);
-    navigate("/");
-  }
-
   return (
-    <>
-      <nav className="navbar">
-        <span className="brand">🚦 Traffic Twin</span>
-        <div className="links">
-          <NavLink to="/" end>Home</NavLink>
-          <NavLink to="/simulation">Simulation</NavLink>
-          <NavLink to="/dashboard">Dashboard</NavLink>
-          {user
-            ? <a onClick={handleLogout} style={{ cursor: "pointer" }}>Logout ({user})</a>
-            : <NavLink to="/login">Login</NavLink>}
-        </div>
-      </nav>
-
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/simulation" element={<Simulation />} />
-        <Route path="/dashboard" element={<Dashboard user={user} />} />
-        <Route path="/login" element={<Login onLogin={setUser} />} />
-      </Routes>
-    </>
+    <Routes>
+      <Route path="/" element={<Landing />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route
+        path="/app"
+        element={
+          <Protected>
+            <SimProvider>
+              <Layout />
+            </SimProvider>
+          </Protected>
+        }
+      >
+        <Route index element={<Dashboard />} />
+        <Route path="geo" element={<GeoTwin />} />
+        <Route path="twin" element={<Suspense fallback={<div className="grid h-[70vh] place-items-center"><Spinner label="Loading 3D engine…" /></div>}><Twin3D /></Suspense>} />
+        <Route path="scenarios" element={<ScenarioLab />} />
+        <Route path="intersections" element={<Intersections />} />
+        <Route path="routes" element={<RouteManagement />} />
+        <Route path="prediction" element={<Prediction />} />
+        <Route path="analytics" element={<Analytics />} />
+        <Route path="alerts" element={<Alerts />} />
+        <Route path="reports" element={<Reports />} />
+        <Route path="settings" element={<SettingsPage />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }

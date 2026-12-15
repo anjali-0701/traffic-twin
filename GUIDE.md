@@ -1,155 +1,201 @@
-# 📘 Traffic Twin — Simple Guide & Viva Cheat-Sheet
+# 📘 Traffic Twin — Student Guide & Viva Cheat-Sheet
 
-> Read this before showing your sir. It explains the project in plain words and gives
-> you ready answers for the viva. You can explain every file in this project.
-
----
-
-## 1. What is this project? (say this in one line)
-
-> *"Traffic Twin is a MERN web app with a 3D city where cars drive and stop at traffic
-> lights. Users can log in and save their simulation runs to a MongoDB database."*
-
-It shows all the things the evaluation asks for: a **React frontend**, **Express REST APIs**,
-**MongoDB CRUD**, and **JWT login**.
+> This is the **simple, plain-English** guide for understanding, running, demoing, and
+> defending the project in your viva. (The longer technical `README.md` is for reference.)
+> Read this one first. Nothing here needs you to be an expert.
 
 ---
 
-## 2. The 3 parts (how they connect)
+## 1. What is this project, in one paragraph?
+
+Traffic Twin is a **website that shows a digital copy ("twin") of real city roads and
+simulates traffic on them**. You pick a place on a map, it downloads the real roads from
+OpenStreetMap, and then little cars drive around those roads on your screen — stopping at
+red lights, forming traffic jams, and rerouting when a road is blocked. You can cause
+accidents, close roads, and see charts of how bad the traffic gets. It is built with the
+**MERN stack** (MongoDB, Express, React, Node).
+
+**One sentence for the examiner:** *"It's a MERN web app that loads real road maps and runs
+a live traffic simulation on them, with a dashboard, 3D view, and traffic-management tools."*
+
+---
+
+## 2. The big picture (how the 3 parts talk to each other)
+
+There are **three programs** that work together:
 
 ```
-   THE WEBSITE  (React)   ──calls──►   THE SERVER (Express)  ──saves──►  DATABASE (MongoDB)
-   what you see on screen              handles login + data             stores users + runs
+   YOUR BROWSER                    THE SERVER                      THE DATABASE
+   (React + Vite)                  (Node + Express)                (MongoDB)
+   -------------                   ----------------                ------------
+   - the pages you see        <->  - answers requests        <->   - stores users,
+   - charts, 3D city               - runs the traffic sim          saved map areas,
+   - sends button clicks           - sends live updates            and history
 ```
 
-- **client/** = the website (React). What the user sees.
-- **server/** = the backend (Express). Handles login and saving data.
-- **MongoDB** = the database. Stores users and saved runs.
+- The **React app** (folder `client/`) is everything you *see* — pages, buttons, charts, the 3D city.
+- The **Express server** (folder `server/`) is the *brain* — it runs the actual traffic
+  simulation and answers the browser's questions.
+- **MongoDB** is the *memory* — it stores your account, saved map areas, and traffic history.
 
-This two-folder setup (client + server) is **normal and expected** in MERN. Don't worry about it.
-
----
-
-## 3. Every file explained (there are only a few!)
-
-**Backend — `server/`**
-| File | What it does |
-|------|-------------|
-| `server.js` | The **whole backend** in one file: the API routes, the MongoDB models, and the login check. |
-| `.env` | Settings: the port and the secret key for login. |
-
-**Frontend — `client/src/`**
-| File | What it does |
-|------|-------------|
-| `main.jsx` | Starts the React app. |
-| `App.jsx` | The top navbar and the links to each page. |
-| `api.js` | The functions that call the backend (login, save run, etc.). |
-| `traffic.js` | The simulation logic — moves the cars, switches the lights. |
-| `City3D.jsx` | Draws the 3D city (roads, cars, lights) using Three.js. |
-| `styles.css` | All the colours and styling. |
-| `pages/Home.jsx` | The first page (title + 3D preview). |
-| `pages/Simulation.jsx` | The main page (3D city + slider + save button). |
-| `pages/Dashboard.jsx` | Shows your saved runs from the database. |
-| `pages/Login.jsx` | Login and sign-up form. |
-
-That's it. You can open any of these and read it top to bottom.
+**How they talk:**
+1. **REST API** — the browser asks the server for things like "give me the dashboard numbers"
+   using normal web requests (`GET`, `POST`). This is the `/api/...` stuff.
+2. **Socket.IO** — for the *live* moving cars, the server keeps *pushing* updates to the
+   browser about 10 times a second (a websocket), instead of the browser asking over and over.
 
 ---
 
-## 4. How to run it (do this before the demo)
+## 3. Where is everything? (folder map)
 
-In the project folder:
+You don't need to know every file. Here are the ones that matter:
+
+**Server (`server/src/`)**
+| Folder/file | What it does (plain words) |
+|---|---|
+| `sim/SimulationEngine.js` | The heart — moves every car, runs red/green lights, makes traffic jams. |
+| `sim/idm.js` | The maths that decides how fast each car speeds up or brakes. |
+| `core/RoadNetwork.js` | Turns the downloaded map into roads the cars can drive on. |
+| `core/Graph.js` | Finds the shortest route between two points (like Google Maps). |
+| `services/overpassService.js` | Downloads real roads from OpenStreetMap. |
+| `routes/` | The list of web addresses the browser can call (`/api/auth`, `/api/sim`…). |
+| `models/` | The shapes of the data saved in MongoDB (User, Area, Alert…). |
+| `server.js` | Starts everything. |
+
+**Client (`client/src/`)**
+| Folder/file | What it does |
+|---|---|
+| `pages/` | One file per screen (Dashboard, 3D twin, Scenario Lab…). |
+| `components/three/TwinScene.jsx` | Draws the 3D city and cars. |
+| `components/NetworkMap2D.jsx` | Draws the flat 2D map. |
+| `context/SimContext.jsx` | Receives the live car updates and shares them with every page. |
+| `services/api.js` | The code that calls the server's `/api/...` addresses. |
+| `tailwind.config.js` + `index.css` | The **colours and theme** (where the look is set). |
+
+---
+
+## 4. How to run it (do this before your demo)
+
+Open a terminal **in the project folder** and run:
+
 ```bash
-npm run dev
+npm install          # once, installs the root tools
+npm run install:all  # once, installs client + server
+npm run dev          # starts BOTH servers
 ```
-Then open **http://localhost:5173**. To stop: **Ctrl + C**.
 
-(First time only, also run `npm install` and `npm run install:all` once.)
+Then open **http://localhost:5173** in your browser.
 
-If you ever see **"port 5000 already in use"**: an old copy is still running — close other
-terminals (or restart your PC) and run `npm run dev` again.
+- Backend runs on port **5000**, the website on port **5173**.
+- The **first time**, the backend downloads a small database (~600 MB) so it can run without
+  you installing MongoDB separately. This is slow **only the first time** — after that it's instant.
+- To stop everything: press **Ctrl + C** in the terminal.
 
----
-
-## 5. How to demo it (follow this order)
-
-1. **Home page** → show the colourful 3D city with cars moving.
-2. **Simulation page** → drag to rotate the city. Move the **slider** to add cars → show cars
-   **stopping at red lights** and a traffic jam forming.
-3. **Login page** → create an account (this uses JWT + MongoDB).
-4. Back to **Simulation** → type a name and click **Save run** (this saves to the database).
-5. **Dashboard** → show your saved run in the table, then **Delete** it (this is the CRUD).
-
-Say while demoing: *"The cars and lights run in the browser. When I log in or save a run, the
-website calls my Express server, which checks my JWT token and stores the data in MongoDB."*
+If a page says **"Sample data"** instead of real roads, it just means OpenStreetMap was slow
+or blocked on your internet — the app falls back to a built-in practice map. That's on purpose,
+not a bug.
 
 ---
 
-## 6. 🎤 VIVA CHEAT-SHEET (worth 10 marks — practice these!)
+## 5. How to demo it (follow this order in your evaluation)
 
-### Core MERN concepts (the examiner will ask these)
+This order tells a clean story and hits every feature the rubric rewards:
+
+1. **Landing page** → show the colourful animated 3D city, then click **Enter Command Centre → Continue as guest**.
+2. **Command Centre** → point out the live numbers and charts updating by themselves.
+3. **Geographic Twin** → search *"Indiranagar, Bengaluru"*, click a result → real roads load.
+4. **3D Digital Twin** → watch cars drive, **stop at red lights**, and move on green. Orbit with the mouse. Toggle the heatmap.
+5. **Scenario Lab** → click **Road Accident** or **Road Closure** → watch a traffic jam build and cars reroute.
+6. **Intersections** → pick a busy junction → click **Optimise** → show the signal timing change.
+7. **Analytics / Reports** → show the charts and generate a report.
+
+**Say while demoing:** *"Everything you see is one shared simulation — the map, the 3D view
+and the charts all read the same live data."*
+
+---
+
+## 6. 🎤 VIVA CHEAT-SHEET (this is worth 10 marks!)
+
+The rubric says the viva checks **(a) your own contribution** and **(b) core MERN concepts**.
+Here are short, correct answers. Say them in your own words.
+
+### Core MERN concepts (the examiner will likely ask these exact ones)
 
 **Q: What is the MERN stack?**
-> MongoDB (database), Express (backend framework), React (frontend), Node.js (runs the server).
-> All in JavaScript.
+> MongoDB (database), Express (server framework), React (frontend library), Node.js (runs the
+> server JavaScript). All four use JavaScript, so one language runs the whole app.
 
-**Q: What is JWT authentication? (where in your project?)**
-> JWT = a token the server gives you when you log in. The website sends it with every request
-> to prove who you are. In my project it's in `server.js` — the `/login` route makes the token,
-> and the `auth` function checks it.
+**Q: What is JWT authentication? (we use it for login)**
+> JWT = JSON Web Token. When you log in, the server gives your browser a signed token. The
+> browser sends that token with every future request to prove who you are, so the server
+> doesn't have to remember you. In our code it's in `server/src/middleware/auth.js`.
 
-**Q: What is Express middleware? (give an example from your project)**
-> Middleware is a function that runs in the middle of a request. My `auth` function is
-> middleware — it runs before a protected route to check the login token. I also use
-> `express.json()` and `cors()` which are middleware too.
+**Q: What is Express middleware?**
+> Middleware is a function that runs *in the middle* — between the request arriving and the
+> response going out. It can check, change, or block the request. Example in our project: the
+> `protect` middleware checks the JWT token before letting you reach a protected route.
 
-**Q: What are React hooks? (which ones did you use?)**
-> Hooks let a component remember data and react to changes. I used **useState** (to store the
-> number of cars, the form inputs), **useEffect** (to load data when a page opens), and
-> **useMemo** (to make the simulation once).
+**Q: What are React hooks?**
+> Hooks are special functions that let a React component remember data and react to changes.
+> `useState` stores values (like the current metrics), `useEffect` runs code when the page
+> loads or data changes, `useRef` holds a value without redrawing. We use all three.
 
-**Q: MongoDB vs SQL — difference?**
-> SQL (like MySQL) uses fixed tables with rows and columns. MongoDB is NoSQL — it stores flexible
-> documents that look like JSON. I used MongoDB with Mongoose. My collections are **users** and **runs**.
+**Q: MongoDB vs SQL — what's the difference?**
+> SQL databases (MySQL) store data in fixed tables with rows and columns. MongoDB is NoSQL —
+> it stores flexible **documents** that look like JSON. We chose MongoDB because our data
+> (a whole road network) has a nested, changing shape that fits a document better than a table.
 
-**Q: What is REST / a REST API?**
-> REST uses standard HTTP methods on URLs: **GET** to read, **POST** to create, **DELETE** to remove.
-> Example from my project: `POST /api/runs` saves a run, `GET /api/runs` reads them,
-> `DELETE /api/runs/:id` deletes one.
+**Q: What are REST principles / a REST API?**
+> REST is a style for web APIs. You use standard HTTP methods on "resources": `GET` to read,
+> `POST` to create, `PATCH`/`PUT` to update, `DELETE` to remove. Each URL is a resource, e.g.
+> `GET /api/sim/dashboard` reads the dashboard. Our server follows this.
 
-**Q: What is CRUD? Show it in your project.**
-> Create, Read, Update, Delete. I do Create (save a run), Read (show runs on the dashboard),
-> and Delete (delete button). It's in the `/api/runs` routes in `server.js`.
+**Q: How does the live movement work if REST is request/response?**
+> For live updates we use **Socket.IO** (a websocket), not REST. The server pushes updates to
+> the browser ~10 times a second so cars move smoothly without the browser asking each time.
 
-**Q: How does bcrypt help?**
-> It scrambles (hashes) the password before saving, so the real password is never stored. On
-> login I compare the typed password with the saved hash.
+### Your own contribution (be ready to explain + make a small change)
 
-### Explain your own work (be ready to change something)
+The examiner may ask you to **change something small live**. Easy, safe things you can do:
 
-**The simulation (your main logic):** *"In `traffic.js`, each car moves forward a little every
-frame. Before it moves, I check two things: is there a red light just ahead? Is there a car too
-close in front? If yes, the car stops. The lights switch between the two road directions on a
-timer."*
+- **Change a colour:** open `client/tailwind.config.js`, change a colour value (e.g. `blue: '#4F8CFF'`
+  to another hex code), save — the page updates instantly.
+- **Change traffic amount:** in the app's top bar, use the speed buttons (0.5x–4x), or in
+  **Scenario Lab** switch between Normal / Heavy / Peak.
+- **Change a signal:** on the **Intersections** page, pick a junction and click Optimise.
 
-**Easy live changes the examiner might ask for:**
-- Change a colour → `client/src/styles.css` (top of the file).
-- Make lights switch faster → `client/src/traffic.js`, change `this.greenTime = 5`.
-- Change starting cars → `traffic.js`, change `this.setCarCount(30)`.
+**Explain the idea in your words:** *"The server runs a traffic model called IDM — each car
+looks at the gap to the car ahead and decides to speed up or slow down. Traffic jams aren't
+drawn on; they happen naturally when too many cars meet, just like real life."*
+
+### Likely "gotcha" questions
+
+- **"Is this real live traffic?"** → *No. The roads are real (from OpenStreetMap), but the cars
+  are a simulation. I never present simulated cars as real traffic — the app even labels data
+  as "OSM data" or "Sample data".* (Examiners love this honesty.)
+- **"Why is the backend in charge of the simulation?"** → *So every user sees the same thing and
+  the browser can't cheat; the browser just displays what the server calculates.*
+- **"What happens if the internet/map is down?"** → *It falls back to a clearly-labelled sample
+  road network so the demo still works.*
 
 ---
 
-## 7. If something breaks
+## 7. If something breaks (quick fixes)
+
 | Problem | Fix |
 |---|---|
-| Port 5000 in use | Close other terminals / restart PC, run `npm run dev` again. |
-| Website blank | Wait a few seconds, refresh. Make sure `npm run dev` is still running. |
-| Can't log in | The database is on by default (`USE_MEMORY_DB=true` in `server/.env`). |
+| "port 5000 already in use" | An old server is still running. Close other terminals, or restart your PC. |
+| Website won't open | Make sure `npm run dev` is still running and you opened **http://localhost:5173**. |
+| Can't register/login | Needs the database. It's on by default (`USE_MEMORY_DB=true` in `server/.env`). Guest mode always works. |
+| Real city won't load | OpenStreetMap was slow — it uses a sample map instead. Try again, or just demo with the sample. |
+| 3D view is blank | Give it a second to load; make sure a network is loaded (visit Geographic Twin first). |
 
 ---
 
-## 8. One line to memorise
-> *"Traffic Twin is a MERN project: a React website with a 3D traffic simulation, an Express
-> REST API, MongoDB to store users and runs, and JWT for login."*
+## 8. One-line summary to memorise
+
+> *"Traffic Twin is a MERN web app that builds a live digital twin of real city roads from
+> OpenStreetMap and runs a genuine traffic simulation on them — React for the interface,
+> Express + Socket.IO + a custom simulation engine on the backend, and MongoDB for storage."*
 
 You've got this. 🚦
